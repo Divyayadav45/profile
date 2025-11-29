@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divya Yadav - AI/ML Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #F8FAFC; /* Light Blue/White Background (Slate 50) */
+            --card-color: #FFFFFF; /* Pure White Card */
+            --primary-blue: #4F46E5; /* Indigo */
+            --secondary-blue: #3B82F6; /* Blue */
+            --text-dark: #1F2937; /* Dark Gray */
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+            --electric-blue: #3B82F6; /* Bright Blue for Animation */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background-image: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)); 
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Button Style (Pill/Soft) */
+        .primary-button {
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 0.75rem 1.75rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.4);
+        }
+        .primary-button:hover {
+            box-shadow: 0 6px 15px rgba(79, 70, 229, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Secondary Button Style (New: Outline) */
+        .secondary-button {
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 0.75rem 1.75rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .secondary-button:hover {
+            background-color: var(--primary-blue);
+            color: white;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.4);
+        }
+        /* End of Addition */
+
+        /* Card Style */
+        .styled-card {
+            background-color: var(--card-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+        .styled-card:hover {
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Fixed Navigation Bar */
+        .fixed-nav {
+            backdrop-filter: blur(8px);
+            background-color: rgba(248, 250, 252, 0.85); /* Slightly translucent */
+            box-shadow: var(--shadow-light);
+        }
+        
+        /* Canvas for the Particle Background (High Visibility) */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* Increased Opacity for Clarity */
+            opacity: 0.8; 
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <canvas id="particleCanvas"></canvas>
+
+    <nav class="fixed-nav sticky top-0 z-20 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <a href="#hero" class="text-xl font-extrabold gradient-text">
+                Divya Yadav / Data Scientist
+            </a>
+            <div class="space-x-6 flex font-medium">
+                <a href="#skills" class="text-gray-600 hover:text-indigo-600 transition duration-200">Skills</a>
+                <a href="#experience" class="text-gray-600 hover:text-indigo-600 transition duration-200">Experience</a>
+                <a href="#projects" class="text-gray-600 hover:text-indigo-600 transition duration-200">Projects</a>
+                <a href="#contact" class="text-gray-600 hover:text-indigo-600 transition duration-200">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16">
+        
+        <section id="hero" class="pt-10 md:pt-20 pb-16">
+            <div class="flex flex-col lg:flex-row items-center lg:items-start space-y-12 lg:space-y-0 lg:space-x-16">
+                
+                <div class="lg:w-3/5">
+                    <span class="text-md font-semibold text-indigo-500 uppercase tracking-widest mb-3 block">
+                        </span>
+                    <h1 class="text-6xl md:text-7xl font-extrabold leading-tight mb-4">
+                        <span class="gradient-text">Divya Yadav</span>
+                        <span class="text-gray-900 block text-5xl md:text-6xl mt-2">Engineering the Future of Data.</span>
+                    </h1>
+                    
+                    <p class="text-lg text-gray-600 mb-8 max-w-xl">
+                        A dedicated Data Scientist blending expertise in Computer Vision, NLP, and advanced Generative AI frameworks (LangChain, LlamaIndex) to build and deploy production-ready intelligent systems.
+                    </p>
+                    
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#contact" class="primary-button flex items-center space-x-2">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            <span>Get in Touch</span>
+                        </a>
+                        
+                        <a href="https://drive.google.com/file/d/1MgkrmfYk5pxjgD42j40j_Y946w3Hav9R/view?usp=sharing" download class="secondary-button flex items-center space-x-2">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                            <span>Download Resume</span>
+                        </a>
+                        <a href="https://linkedin.com/in/divyayadav-ai" target="_blank" class="styled-card p-3 w-12 h-12 flex items-center justify-center text-gray-600 hover:text-indigo-500 transition duration-200">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="https://github.com/Divyayadav45" target="_blank" class="styled-card p-3 w-12 h-12 flex items-center justify-center text-gray-600 hover:text-indigo-500 transition duration-200">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:w-2/5 flex justify-center lg:justify-end">
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-white p-2 border-4 border-indigo-100 shadow-xl relative flex items-center justify-center">
+                        <div class="w-full h-full rounded-full overflow-hidden flex items-center justify-center text-indigo-600 font-bold text-xl bg-indigo-50">
+                            <img 
+                                src="6.jpg" 
+                                alt="Divya Yadav Profile" 
+                                class="w-full h-full object-cover" 
+                                onerror="this.onerror=null; this.src='https://placehold.co/320x320/F0F4F8/4F46E5?text=DIVYA+YADAV';" 
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-16">
+            <h2 class="text-4xl font-extrabold text-gray-900 mb-2">Technical Expertise</h2>
+            <div class="h-1 bg-indigo-500 w-20 rounded mb-10"></div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <div class="styled-card border-t-4 border-indigo-500">
+                    <div class="text-indigo-500 mb-3 p-2 inline-flex rounded-lg bg-indigo-50">
+                        <i data-lucide="brain" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Deep Learning & Vision</h3>
+                    <p class="text-gray-500 text-sm">
+                        TensorFlow, Keras, VGG16 Transfer Learning, CNNs, Computer Vision, DeepFace Embeddings.
+                    </p>
+                </div>
+
+                <div class="styled-card border-t-4 border-blue-500">
+                    <div class="text-blue-500 mb-3 p-2 inline-flex rounded-lg bg-blue-50">
+                        <i data-lucide="wand-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Generative AI & LLMs</h3>
+                    <p class="text-gray-500 text-sm">
+                        LangChain, LlamaIndex, RAG Systems, Prompt Engineering, NLP (NLTK, TF-IDF).
+                    </p>
+                </div>
+
+                <div class="styled-card border-t-4 border-green-500">
+                    <div class="text-green-500 mb-3 p-2 inline-flex rounded-lg bg-green-50">
+                        <i data-lucide="database" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Data & Deployment</h3>
+                    <p class="text-gray-500 text-sm">
+                        MySQL, Python, EDA, Flask/FastAPI, Git, GCP, Scalable Architecture.
+                    </p>
+                </div>
+                
+                <div class="styled-card border-t-4 border-pink-500">
+                    <div class="text-pink-500 mb-3 p-2 inline-flex rounded-lg bg-pink-50">
+                        <i data-lucide="code" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Languages & Tools</h3>
+                    <p class="text-gray-500 text-sm">
+                        Python (Primary), C++, SQL, Jupyter/VS Code.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="py-16">
+            <h2 class="text-4xl font-extrabold text-gray-900 mb-2">Professional Experience</h2>
+            <div class="h-1 bg-indigo-500 w-20 rounded mb-10"></div>
+            
+            <div class="space-y-6">
+                <div class="styled-card flex flex-col md:flex-row justify-between items-start border-l-4 border-indigo-500">
+                    <div class="md:w-3/4">
+                        <h3 class="text-xl font-bold text-indigo-600 mb-1">AI/ML Intern</h3>
+                        <p class="text-md font-semibold text-gray-700 mb-2">AOSC Technologies India Pvt.Ltd</p>
+                        <p class="text-gray-600 text-sm">
+                            Led the development of an **E-KYC system** automating identity verification using **DeepFace embeddings** and **EasyOCR**, integrated with **MySQL** to prevent data duplication.
+                        </p>
+                    </div>
+                    <div class="md:w-1/4 pt-4 md:pt-0 md:text-right text-sm text-gray-500 font-medium">
+                        June 2025 – August 2025
+                    </div>
+                </div>
+
+                <div class="styled-card flex flex-col md:flex-row justify-between items-start border-l-4 border-blue-500">
+                    <div class="md:w-3/4">
+                        <h3 class="text-xl font-bold text-blue-600 mb-1">Machine Learning Trainee</h3>
+                        <p class="text-md font-semibold text-gray-700 mb-2">Sensation Software Solutions Pvt.Ltd</p>
+                        <p class="text-gray-600 text-sm">
+                            Developed a Computer Vision solution for real-time **face mask detection** using **VGG16-based Transfer Learning** to achieve a high classification accuracy of 97%.
+                        </p>
+                    </div>
+                    <div class="md:w-1/4 pt-4 md:pt-0 md:text-right text-sm text-gray-500 font-medium">
+                        June 2024 – August 2024
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-16">
+            <h2 class="text-4xl font-extrabold text-gray-900 mb-2">Selected Projects</h2>
+            <div class="h-1 bg-indigo-500 w-20 rounded mb-10"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="styled-card">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Gen-AI Knowledge Retrieval System</h3>
+                    <p class="text-gray-600 mb-3 text-sm">
+                        A robust RAG (Retrieval-Augmented Generation) system utilizing **LlamaIndex** for natural language querying and SQL-chat integration.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full">LlamaIndex</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full">RAG</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full">SQL-Chat</span>
+                    </div>
+                </div>
+
+                <div class="styled-card">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Brain Tumor Detector (CNN)</h3>
+                    <p class="text-gray-600 mb-3 text-sm">
+                        Developed a deep learning model for medical imaging analysis, achieving **95% accuracy** on 3,000+ MRI images.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">CNN</span>
+                        <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">TensorFlow</span>
+                        <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">95% Acc.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-16">
+            <h2 class="text-4xl font-extrabold text-gray-900 mb-2">Education & Contact</h2>
+            <div class="h-1 bg-indigo-500 w-20 rounded mb-10"></div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="styled-card lg:col-span-2">
+                    <h3 class="text-2xl font-bold gradient-text mb-4 flex items-center">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 mr-3 text-indigo-500"></i>
+                        Academic Journey
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-indigo-400 pl-4">
+                            <p class="font-semibold text-lg text-gray-700">B.Tech - Computer Science & Engineering (AI & DS - IBM)</p>
+                            <p class="text-gray-500">CT University, Ludhiana | Expected Graduation: 2026</p>
+                            <p class="text-sm text-indigo-500 font-bold">CGPA: 9.2</p>
+                        </div>
+                        <div class="border-l-4 border-blue-400 pl-4">
+                            <p class="font-semibold text-lg text-gray-700">Key Certifications</p>
+                            <p class="text-gray-500 text-sm">Machine Learning (IBM), Deep Learning (IBM), OCI Data Science (Oracle Cloud Infrastructure)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="styled-card">
+                    <h3 class="text-2xl font-bold gradient-text mb-4 flex items-center">
+                        <i data-lucide="user" class="w-6 h-6 mr-3 text-indigo-500"></i>
+                        Connect
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-indigo-500"></i>
+                            <span class="text-gray-700">divyayadav11147@gmail.com</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-indigo-500"></i>
+                            <span class="text-gray-700">+91-79864-05747</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-indigo-500"></i>
+                            <span class="text-gray-700">Ludhiana, Punjab</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                         <a href="mailto:divyayadav11147@gmail.com" class="primary-button block text-center">
+                            Email Divya
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="pt-10 mt-10 border-t border-gray-200 text-center text-gray-500 text-sm">
+            <p>Divya Yadav | Data Scientist</p>
+        </footer>
+
+    </div>
+    
+    <script>
+        // --- Particle Background Animation (Connecting Dots) ---
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        // Increased Density for Clarity
+        let particles = [];
+        const numParticles = 120; 
+        const lineDistance = 150; 
+
+        function setCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                // Increased Size and Speed
+                this.size = Math.random() * 2 + 1; 
+                this.speedX = Math.random() * 0.8 - 0.4; 
+                this.speedY = Math.random() * 0.8 - 0.4;
+                // Brighter Color
+                this.color = 'var(--electric-blue)'; 
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                // Loop particles when they go off screen
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height;
+                if (this.y > canvas.height) this.y = 0;
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < numParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a; b < particles.length; b++) {
+                    const dx = particles[a].x - particles[b].x;
+                    const dy = particles[a].y - particles[b].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < lineDistance) {
+                        // Lines are bright and highly visible
+                        const opacity = 1 - distance / lineDistance;
+                        ctx.strokeStyle = `rgba(59, 130, 246, ${opacity})`; // Electric Blue
+                        ctx.lineWidth = 1; // Thicker lines
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            // Use a slight fade effect to make motion smoother (trails)
+            ctx.fillStyle = 'rgba(248, 250, 252, 0.2)'; // Clear background with slight fade
+            ctx.fillRect(0, 0, canvas.width, canvas.height); 
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+        
+        // --- Initialization on Load ---
+        window.onload = function () {
+            // 1. Initialize Icons
+            lucide.createIcons();
+
+            // 2. Set up Particle System
+            setCanvasSize();
+            initParticles();
+            animate();
+            
+            // 3. Handle window resize for particles
+            window.addEventListener('resize', () => {
+                setCanvasSize();
+                initParticles(); 
+            });
+            
+            // 4. Simple smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            });
+        };
+    </script>
+</body>
+</html>
